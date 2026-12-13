@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react';
 import type { Game } from '../game/game';
 import { cleared, quest, stats } from '../game/story';
+import { artUrl } from '../game/paint';
 import { areas, clamp } from '../game/world';
 
 export function Icon({ name, className = '' }: { name: string; className?: string }) {
-  return <img className={`pixel ${className}`} src={`/art/${name}.png`} alt="" draggable={false} />;
+  return <img className={`pixel ${className}`} src={artUrl(name)} alt="" draggable={false} />;
 }
 
 export function Paints() {
@@ -140,7 +141,7 @@ export function Status({ game }: { game: Game }) {
           <image
             className="pixel"
             clipPath="url(#portrait)"
-            href="/art/leon-face.png"
+            href={artUrl('leon-face')}
             x="-49"
             y="-48"
             width="96"
@@ -200,7 +201,7 @@ export function Minimap({ game }: { game: Game }) {
           y="19"
           width="134"
           height="134"
-          href={`/art/${p.zone}-map.png`}
+          href={artUrl(`${p.zone}-map`)}
           clipPath="url(#miniclip)"
         />
         <circle cx="86" cy="86" r="66.5" fill="url(#inset)" stroke="url(#brass)" strokeWidth="1.7" />
@@ -210,7 +211,7 @@ export function Minimap({ game }: { game: Game }) {
               <path d="M0 -7L4 -3V3L0 7L-4 3V-3Z" fill="url(#jewel)" stroke="#e5feff" strokeWidth="1.5" />
             )}
             {o.id === 'chest' && !p.chests.includes(p.zone) && (
-              <image className="pixel" x="-6" y="-5" width="12" height="11" href="/art/chest.png" />
+              <image className="pixel" x="-6" y="-5" width="12" height="11" href={artUrl('chest')} />
             )}
             {o.id === 'lilia' && o.id !== target && <circle r="3.7" stroke="#003e37" fill="#87ffb6" />}
             {(o.id === target || (o.id === 'east' && target === 'west' && !cleared(p, 'cavern'))) && (

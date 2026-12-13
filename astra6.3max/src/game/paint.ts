@@ -28,6 +28,10 @@ export const { sin, cos, round, floor, abs } = Math;
 
 let assets: Promise<Art> | undefined;
 
+export function artUrl(name: string, extension = 'png') {
+  return `${import.meta.env.BASE_URL}art/${name}.${extension}`;
+}
+
 export function loadArt() {
   if (assets) return assets;
   const art = {} as Art;
@@ -35,7 +39,7 @@ export function loadArt() {
   assets = Promise.all(
     files.map(async (name) => {
       const image = new Image();
-      image.src = `/art/${name}.${name === 'ending' || regions.includes(name as Zone) ? 'webp' : 'png'}`;
+      image.src = artUrl(name, name === 'ending' || regions.includes(name as Zone) ? 'webp' : 'png');
       await image.decode();
       art[name] = image;
     })

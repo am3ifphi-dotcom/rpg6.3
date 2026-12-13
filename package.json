@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "npm run build:games && vite --host 0.0.0.0",
     "build": "npm run typecheck && npm run build:games && vite build",
-    "typecheck": "tsc --noEmit && tsc -p astra-6.3-rpg/tsconfig.json --noEmit && tsc -p fable-5.2-high-rpg/tsconfig.json --noEmit",
-    "build:games": "vite build fable-5.2-high-rpg --config fable-5.2-high-rpg/vite.config.ts --base=/games/fable/ --outDir=../public/games/fable --emptyOutDir && vite build astra-6.3-rpg --config astra-6.3-rpg/vite.config.ts --base=/games/astra/ --outDir=../public/games/astra --emptyOutDir",
+    "typecheck": "tsc --noEmit && tsc -p astra-6.3-rpg/tsconfig.json --noEmit && tsc -p astra6.3max/tsconfig.json --noEmit && tsc -p fable-5.2-high-rpg/tsconfig.json --noEmit",
+    "build:games": "vite build fable-5.2-high-rpg --config fable-5.2-high-rpg/vite.config.ts --base=/games/fable/ --outDir=../public/games/fable --emptyOutDir && vite build astra-6.3-rpg --config astra-6.3-rpg/vite.config.ts --base=/games/astra/ --outDir=../public/games/astra --emptyOutDir && vite build astra6.3max --config astra6.3max/vite.config.ts --base=/games/astra-max/ --outDir=../public/games/astra-max --emptyOutDir",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {

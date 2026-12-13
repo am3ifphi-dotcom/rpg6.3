@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-type GameId = 'fable' | 'astra'
+type GameId = 'fable' | 'astra' | 'astra-max'
 
 type Game = {
   id: GameId
@@ -29,7 +29,7 @@ const games: Game[] = [
   {
     id: 'astra',
     number: '02',
-    model: 'ASTRA 6.3 MAX',
+    model: 'ASTRA 6.3',
     title: '蒼穹のアリア',
     englishTitle: 'ARIA OF THE SKIES',
     description: '雲海に浮かぶ島々をめぐり、空の果てに眠る謎を追う冒険。',
@@ -37,11 +37,22 @@ const games: Game[] = [
     world: '空に浮かぶ島々と、古い約束',
     path: '/games/astra/',
   },
+  {
+    id: 'astra-max',
+    number: '03',
+    model: 'ASTRA 6.3 MAX',
+    title: '星環のレガリア',
+    englishTitle: 'REGALIA OF THE STAR RING',
+    description: '星詠みの聖域から旅立ち、魔物に奪われた星晶を取り戻す冒険。',
+    genre: 'ドット絵アクションRPG',
+    world: '星詠みの聖域と、四つの大地',
+    path: '/games/astra-max/',
+  },
 ]
 
 function readGameFromUrl(): GameId | null {
   const value = new URLSearchParams(window.location.search).get('game')
-  return value === 'fable' || value === 'astra' ? value : null
+  return value === 'fable' || value === 'astra' || value === 'astra-max' ? value : null
 }
 
 function StarMark() {
@@ -71,9 +82,9 @@ function ModelCard({ game, onChoose }: { game: Game; onChoose: (id: GameId) => v
       aria-label={`${game.model}、${game.title}を選んで遊ぶ`}
     >
       <span className="card-visual" aria-hidden="true">
-        {game.id === 'astra' ? (
+        {game.id !== 'fable' ? (
           <>
-            <img className="cover-image" src="/games/astra/art/sky.webp" alt="" />
+            <img className="cover-image" src={game.id === 'astra-max' ? '/games/astra-max/art/sky.webp' : '/games/astra/art/sky.webp'} alt="" />
             <span className="cover-vignette" />
             <span className="cover-orbit cover-orbit--one" />
             <span className="cover-orbit cover-orbit--two" />
@@ -94,7 +105,7 @@ function ModelCard({ game, onChoose }: { game: Game; onChoose: (id: GameId) => v
           </>
         )}
         <span className="art-caption">{game.world}</span>
-        <span className="card-number">{game.number} <i /> 02</span>
+        <span className="card-number">{game.number} <i /> 03</span>
       </span>
 
       <span className="card-content">
@@ -189,7 +200,7 @@ export default function App() {
             <section className="game-selection" aria-label="遊ぶゲームを選ぶ">
               <div className="selection-label">
                 <span>SELECT YOUR TALE</span>
-                <span>2つの物語 <i /></span>
+                <span>3つの物語 <i /></span>
               </div>
               <div className="model-grid">
                 {games.map((game) => <ModelCard key={game.id} game={game} onChoose={chooseGame} />)}
