@@ -187,7 +187,7 @@ export default function App() {
               <span className="brand-mark"><StarMark /></span>
               <span className="brand-name">STARFALL <b>TALES</b></span>
             </a>
-            <div className="header-note"><span className="status-dot" /> ふたつの冒険を収録</div>
+            <div className="header-note"><span className="status-dot" /> 3つの冒険を収録</div>
           </header>
 
           <main className="selector">
