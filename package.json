@@ -1,0 +1,30 @@
+{
+  "name": "starfall-tales",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:games && vite --host 0.0.0.0",
+    "build": "npm run typecheck && npm run build:games && vite build",
+    "typecheck": "tsc --noEmit && tsc -p astra-6.3-rpg/tsconfig.json --noEmit && tsc -p fable-5.2-high-rpg/tsconfig.json --noEmit",
+    "build:games": "vite build fable-5.2-high-rpg --config fable-5.2-high-rpg/vite.config.ts --base=/games/fable/ --outDir=../public/games/fable --emptyOutDir && vite build astra-6.3-rpg --config astra-6.3-rpg/vite.config.ts --base=/games/astra/ --outDir=../public/games/astra --emptyOutDir",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}

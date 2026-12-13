@@ -26,7 +26,7 @@ function Gauge({ name, current, max }: { name: string; current: number; max: num
 
 function Vitals({ p }: { p: Progress }) {
   return <section className="vitals flex items-center" aria-label="ステータス">
-    <div className="portrait-mini"><img src="/art/kai-face.png" alt="" /></div>
+    <div className="portrait-mini"><img src={`${import.meta.env.BASE_URL}art/kai-face.png`} alt="" /></div>
     <div className="flex-1 relative">
       <h2>カイ <span>Lv.{level(p)}</span></h2>
       <Gauge name="HP" current={p.hp} max={maxHP(p)} />
@@ -160,7 +160,7 @@ function PanelContent({ game: g }: Props) {
     case 'return': return <p>{g.persisted ? '旅の記録は保存されています。' : 'この端末には保存できません。'}<br />タイトルに戻りますか？</p>
     case 'retreat': return <p>戦闘前の状態に戻りますか？</p>
     case 'shop': return <div className="shop-info flex justify-between items-center">
-      <img src="/art/merchant-face.png" alt="" />
+      <img src={`${import.meta.env.BASE_URL}art/merchant-face.png`} alt="" />
       <p>必要なものはあるかい？</p><span>{p.gold} G</span>
     </div>
     case 'travel': return <p>訪れた島の入口へ移動します。</p>
