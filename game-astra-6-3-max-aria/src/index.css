@@ -3,13 +3,13 @@
 
 @font-face {
   font-family: Aria;
-  src: url('/fonts/mincho.woff2') format('woff2');
+  src: url('../public/fonts/mincho.woff2') format('woff2');
   font-display: swap;
   font-weight: 400 700;
 }
 @font-face {
   font-family: Pixel;
-  src: url('/fonts/pixel.woff2') format('woff2');
+  src: url('../public/fonts/pixel.woff2') format('woff2');
   font-display: swap;
 }
 
@@ -86,7 +86,7 @@ img { -webkit-user-drag: none; }
   position: absolute;
   content: '';
   inset: 0;
-  mask: url('/art/aria.webp') center / contain no-repeat;
+  mask: url('../public/art/aria.webp') center / contain no-repeat;
   background: linear-gradient(118deg, transparent 39%, #fff7b066 45%, #fff 49.5%, #ffffff73 53%, transparent 60%) 120% center / 310% 100% no-repeat;
   mix-blend-mode: screen;
   animation: gild 8.6s ease-in 1.4s infinite;

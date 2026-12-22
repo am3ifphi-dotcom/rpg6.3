@@ -12,6 +12,7 @@ import {
   type Item,
   type Settings,
 } from '../game/story';
+import { artUrl } from '../game/paint';
 import { regions, titles } from '../game/world';
 import { Flourish, Frame, Icon } from './Ornaments';
 
@@ -238,7 +239,7 @@ function MapPanel({ game }: Props) {
               className={`area-choice ${current ? 'current' : ''}`}
               onClick={() => game.travel(z)}
             >
-              <img className="pixel" src={`/art/${z}.webp`} alt="" />
+              <img className="pixel" src={artUrl(z, 'webp')} alt="" />
               <div className="area-label flex items-center">
                 <span>{direction}</span>
                 <b>{titles[z]}</b>

@@ -5,19 +5,19 @@
   font-family: Gothic;
   font-weight: 400 900;
   font-display: swap;
-  src: url('/fonts/gothic.woff2') format('woff2');
+  src: url('../public/fonts/gothic.woff2') format('woff2');
 }
 @font-face {
   font-family: Mincho;
   font-weight: 400 900;
   font-display: swap;
-  src: url('/fonts/shippori.woff2') format('woff2');
+  src: url('../public/fonts/shippori.woff2') format('woff2');
 }
 @font-face {
   font-family: Orbit;
   font-weight: 400 900;
   font-display: swap;
-  src: url('/fonts/orbit.woff2') format('woff2');
+  src: url('../public/fonts/orbit.woff2') format('woff2');
 }
 
 :root {
