@@ -62,7 +62,7 @@ function Title({ game: g }: { game: Adventure }) {
     <div className="title-shade absolute inset-0" />
     <div className={`title-group flex flex-col items-center ${complete ? 'ending' : ''}`}>
       <h1 className="wordmark relative w-full">
-        <img src="/art/aria.webp" alt="蒼穹のアリア ARIA OF THE SKIES" width="1220" height="586" draggable="false" />
+        <img src={`${import.meta.env.BASE_URL}art/aria.webp`} alt="蒼穹のアリア ARIA OF THE SKIES" width="1220" height="586" draggable="false" />
         <span className="jewel" />
       </h1>
       {complete && <div className="epilogue text-center">

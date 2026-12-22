@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "DotGothic16";
+  src: url("./assets/dotgothic.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("./assets/cinzel-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("./assets/cinzel-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
 @theme {
   --font-pixel: "DotGothic16", "Hiragino Kaku Gothic ProN", "Noto Sans JP", monospace;
   --font-title: "Cinzel", "Times New Roman", serif;

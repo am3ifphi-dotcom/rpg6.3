@@ -1,10 +1,11 @@
 export type Context = CanvasRenderingContext2D
 const cache: Record<string, HTMLImageElement> = {}
+const assetBase = import.meta.env.BASE_URL
 
 export function image(key: string) {
   if (!cache[key]) {
     const img = new Image()
-    img.src = `/art/${key}.${['sky', 'cape', 'aria', 'meadow', 'relics', 'forest', 'citadel'].includes(key) ? 'webp' : 'png'}`
+    img.src = `${assetBase}art/${key}.${['sky', 'cape', 'aria', 'meadow', 'relics', 'forest', 'citadel'].includes(key) ? 'webp' : 'png'}`
     cache[key] = img
   }
   return cache[key]

@@ -1,0 +1,30 @@
+{
+  "name": "starfall-tales",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:games && vite --host 0.0.0.0",
+    "build": "npm run typecheck && npm run build:games && vite build",
+    "typecheck": "tsc --noEmit && tsc -p game-fable-5-2-high/tsconfig.json --noEmit && tsc -p game-astra-6-3-max-aria/tsconfig.json --noEmit && tsc -p game-astra-6-3-max-regalia/tsconfig.json --noEmit && tsc -p game-sonnet-5-6-max/tsconfig.json --noEmit && tsc -p game-opus-5-6-max/tsconfig.json --noEmit",
+    "build:games": "vite build game-fable-5-2-high --config game-fable-5-2-high/vite.config.ts --base=/games/fable/ --outDir=../public/games/fable --emptyOutDir && vite build game-astra-6-3-max-aria --config game-astra-6-3-max-aria/vite.config.ts --base=/games/astra/ --outDir=../public/games/astra --emptyOutDir && vite build game-astra-6-3-max-regalia --config game-astra-6-3-max-regalia/vite.config.ts --base=/games/astra-max/ --outDir=../public/games/astra-max --emptyOutDir && vite build game-sonnet-5-6-max --config game-sonnet-5-6-max/vite.config.ts --base=/games/sonnet/ --outDir=../public/games/sonnet --emptyOutDir && vite build game-opus-5-6-max --config game-opus-5-6-max/vite.config.ts --base=/games/opus/ --outDir=../public/games/opus --emptyOutDir",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}
