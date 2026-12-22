@@ -1,7 +1,22 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Starfall Sans";
+  src: url("./assets/starfall-sans.woff2") format("woff2-variations");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Starfall Serif";
+  src: url("./assets/starfall-serif.woff2") format("woff2-variations");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 :root {
-  font-family: Inter, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-family: "Starfall Sans", Inter, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   color: #f3f0e8;
   background: #080c15;
   font-synthesis: none;
@@ -70,7 +85,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e5c98b; outline-offs
 .eyebrow { display: flex; justify-content: center; align-items: center; gap: 13px; color: #cbb884; font-size: 10px; letter-spacing: .28em; font-weight: 600; }
 .eyebrow span { width: 24px; height: 1px; background: linear-gradient(90deg, transparent, rgba(219,197,146,.75)); }
 .eyebrow span:last-child { transform: scaleX(-1); }
-.intro h1 { margin: 18px 0 10px; color: #f2eee6; font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; font-size: clamp(32px, 4.1vw, 49px); font-weight: 500; letter-spacing: .09em; line-height: 1.35; }
+.intro h1 { margin: 18px 0 10px; color: #f2eee6; font-family: "Starfall Serif", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; font-size: clamp(32px, 4.1vw, 49px); font-weight: 500; letter-spacing: .09em; line-height: 1.35; }
 .intro h1 em { color: #e0c68d; font-style: normal; }
 .intro p { margin: 0; color: #a9aab1; font-size: 13px; letter-spacing: .04em; line-height: 1.8; }
 
@@ -121,7 +136,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e5c98b; outline-offs
 .fable-star--one { left: 15%; top: 28%; }
 .fable-star--two { left: 37%; top: 17%; width: 3px; height: 3px; }
 .fable-star--three { right: 41%; top: 48%; width: 2px; height: 2px; }
-.art-caption { position: absolute; z-index: 2; left: 20px; bottom: 16px; color: rgba(255,245,224,.84); font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 11px; letter-spacing: .16em; text-shadow: 0 1px 5px #070b13; }
+.art-caption { position: absolute; z-index: 2; left: 20px; bottom: 16px; color: rgba(255,245,224,.84); font-family: "Starfall Serif", "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 11px; letter-spacing: .16em; text-shadow: 0 1px 5px #070b13; }
 .card-number { position: absolute; z-index: 2; right: 18px; top: 17px; display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,.7); font-size: 9px; letter-spacing: .14em; }
 .card-number i { display: inline-block; width: 23px; height: 1px; background: rgba(255,255,255,.52); }
 
@@ -129,7 +144,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e5c98b; outline-offs
 .card-model-row { display: flex; min-height: 22px; justify-content: space-between; align-items: center; gap: 8px; }
 .model-chip { padding: 5px 8px; border: 1px solid rgba(218,192,134,.34); border-radius: 3px; color: #e0c88e; background: rgba(205,177,119,.075); font-size: 9px; font-weight: 600; letter-spacing: .11em; white-space: nowrap; }
 .card-genre { color: #9398a2; font-size: 10px; letter-spacing: .04em; text-align: right; }
-.card-title { margin-top: 12px; color: #f0ede6; font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; font-size: clamp(21px, 2vw, 26px); font-weight: 500; letter-spacing: .08em; line-height: 1.3; }
+.card-title { margin-top: 12px; color: #f0ede6; font-family: "Starfall Serif", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; font-size: clamp(21px, 2vw, 26px); font-weight: 500; letter-spacing: .08em; line-height: 1.3; }
 .card-english { margin-top: 3px; color: #8e929c; font-family: Georgia, "Times New Roman", serif; font-size: 9px; letter-spacing: .21em; }
 .card-description { min-height: 2.9em; margin-top: 12px; color: #b3b4bb; font-size: 12px; letter-spacing: .015em; line-height: 1.8; }
 .card-action { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.08); color: #e3d1a6; font-size: 11px; letter-spacing: .12em; }
@@ -138,7 +153,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e5c98b; outline-offs
 .model-card:hover .action-arrow { transform: translate(2px,-2px); color: #12151d; background: #e1c78e; }
 
 .site-footer { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 29px auto 0; color: #858994; font-size: 9px; letter-spacing: .16em; }
-.site-footer > span:first-child { color: #bdb9ad; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 11px; letter-spacing: .09em; }
+.site-footer > span:first-child { color: #bdb9ad; font-family: "Starfall Serif", "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 11px; letter-spacing: .09em; }
 .site-footer b { margin: 0 4px; color: #c6ad77; font-weight: 400; }
 .footer-rule { width: 31px; height: 1px; background: rgba(217,196,147,.24); }
 
@@ -148,7 +163,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e5c98b; outline-offs
 .back-button { display: inline-flex; align-items: center; justify-self: start; gap: 9px; padding: 8px 10px 8px 0; border: 0; color: #b9bbc2; background: transparent; font-size: 11px; letter-spacing: .05em; cursor: pointer; transition: color .18s; }
 .back-button:hover { color: #ead49d; }
 .back-button svg { width: 16px; height: 16px; }
-.playing-title { display: inline-flex; align-items: center; justify-content: center; gap: 12px; color: #e8e4d9; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 14px; letter-spacing: .1em; white-space: nowrap; }
+.playing-title { display: inline-flex; align-items: center; justify-content: center; gap: 12px; color: #e8e4d9; font-family: "Starfall Serif", "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 14px; letter-spacing: .1em; white-space: nowrap; }
 .playing-model { color: #cbb580; font-family: Inter, sans-serif; font-size: 9px; font-weight: 600; letter-spacing: .12em; }
 .playing-separator { color: #646876; font-family: Inter, sans-serif; }
 .playing-status { display: flex; justify-self: end; align-items: center; gap: 7px; color: #8e929b; font-size: 8px; letter-spacing: .17em; }
