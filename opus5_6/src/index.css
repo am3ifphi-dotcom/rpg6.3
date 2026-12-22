@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@font-face { font-family: 'Dot'; src: url('./assets/dot.woff2') format('woff2'); font-display: block; }
+@theme { --font-dot: 'Dot', 'DotGothic16', 'MS Gothic', monospace; }
+:root { --px: 2px; }
+html, body, #root { height: 100%; margin: 0; background: #000; overscroll-behavior: none; }
+button { background: none; border: 0; cursor: pointer; font: inherit; color: inherit; }
+button:focus-visible { outline: 1px dashed #ffe7a8; outline-offset: 4px; }
+
+.t16 { font-size: calc(var(--px) * 16); line-height: 1.3; }
+.t8 { font-size: max(12px, calc(var(--px) * 8)); line-height: 1.35; }
+.shadow-t { text-shadow: var(--px) var(--px) 0 #0b0718, 0 var(--px) 0 #0b0718, var(--px) 0 0 #0b0718; }
+
+/* notched pixel frames */
+.frame { background-color: #0e0922ee; box-shadow: 0 calc(var(--px) * -1) 0 #c9973f, 0 var(--px) 0 #8a6428, calc(var(--px) * -1) 0 0 #c9973f, var(--px) 0 0 #8a6428, 0 calc(var(--px) * -2) 0 #0b0718, 0 calc(var(--px) * 2) 0 #0b0718, calc(var(--px) * -2) 0 0 #0b0718, calc(var(--px) * 2) 0 0 #0b0718, inset 0 0 0 var(--px) #2b1f52; }
+.frame-s { background-color: #0e0922dd; box-shadow: 0 calc(var(--px) * -1) 0 #6d5aa6, 0 var(--px) 0 #40327a, calc(var(--px) * -1) 0 0 #6d5aa6, var(--px) 0 0 #40327a; }
+.por { box-shadow: 0 calc(var(--px) * -1) 0 #c9973f, calc(var(--px) * -1) 0 0 #c9973f, var(--px) 0 0 #8a6428; }
+.ult-on { animation: ult .7s steps(2) infinite; }
+@keyframes ult { 50% { box-shadow: 0 calc(var(--px) * -1) 0 #ffe7a8, 0 var(--px) 0 #ffe7a8, calc(var(--px) * -1) 0 0 #ffe7a8, var(--px) 0 0 #ffe7a8, 0 0 calc(var(--px) * 9) #b27bff; } }
+
+.title-col { left: max(calc(var(--px) * 30), 7.5vw); top: calc(20% + var(--px) * 46); text-shadow: 0 var(--px) 0 #0b0718, 0 0 calc(var(--px) * 6) #0b0718; }
+.menu-btn { text-shadow: inherit; padding: calc(var(--px) * 2) calc(var(--px) * 10) calc(var(--px) * 2) 0; }
+@media (max-aspect-ratio: 1/1) { .title-col { left: 0; right: 0; align-items: center; } }
+
+.blink { animation: blink 1s steps(2, jump-none) infinite; }
+.blink-slow { animation: pulse2 2.2s ease-in-out infinite; }
+.bob { animation: bob .9s steps(3) infinite alternate; }
+@keyframes blink { from { opacity: 1; } to { opacity: .25; } }
+@keyframes pulse2 { 50% { opacity: .3; } }
+@keyframes bob { to { transform: translateY(calc(var(--px) * 3)); } }
+
+.anim-in { opacity: 0; animation: fin 1.4s ease-out forwards; }
+@keyframes fin { from { opacity: 0; transform: translateY(calc(var(--px) * 4)); } to { opacity: 1; transform: none; } }
+.anim-cap { animation: cap 1.3s ease-out both; text-shadow: 0 var(--px) 0 #000, 0 0 calc(var(--px) * 8) #000; }
+@keyframes cap { from { opacity: 0; letter-spacing: .4em; filter: blur(4px); } }
+.anim-dlg { animation: dlg .2s steps(4) both; }
+@keyframes dlg { from { opacity: 0; transform: translateY(calc(var(--px) * 8)); } }
+
+.anim-card { animation: card 4.6s ease both; text-shadow: 0 var(--px) 0 #0b0718, 0 0 calc(var(--px) * 9) #0b0718; }
+@keyframes card { 0% { opacity: 0; } 14%, 78% { opacity: 1; } 100% { opacity: 0; } }
+.anim-card h2 { animation: spread 4.6s cubic-bezier(.1, .7, .2, 1) both; }
+@keyframes spread { from { letter-spacing: 1.4em; } to { letter-spacing: .5em; } }
+.card-line { height: var(--px); width: min(70vw, calc(var(--px) * 300)); margin: calc(var(--px) * 7) 0; background: linear-gradient(90deg, transparent, #f2c25a 30%, #fff3cf 50%, #f2c25a 70%, transparent); animation: line 1.5s cubic-bezier(.1, .8, .2, 1) both; }
+@keyframes line { from { transform: scaleX(0); } }
+
+.anim-boss { animation: bosscard 2.7s ease both; }
+@keyframes bosscard { 0% { opacity: 0; transform: translateX(-6%); } 9% { opacity: 1; transform: none; } 82% { opacity: 1; transform: translateX(1.2%); } 100% { opacity: 0; transform: translateX(9%); } }
+.boss-band { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #05020fdd 18%, #05020fee 82%, transparent); border-block: var(--px) solid transparent; border-image: linear-gradient(90deg, transparent, #b06bff, #ffe7a8, #b06bff, transparent) 1; }
+.boss-name { color: #fff6dc; text-shadow: 0 calc(var(--px) * 1) 0 #7a1fb8, 0 calc(var(--px) * 2) 0 #2a0d4a, 0 0 calc(var(--px) * 14) #b06bff; animation: spread 2.7s cubic-bezier(.05, .8, .2, 1) both; }
+
+.anim-toast { animation: toast 3.4s ease both; }
+@keyframes toast { 0% { opacity: 0; transform: translateY(calc(var(--px) * 8)); } 9%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.credits { top: 100%; animation: roll 46s linear forwards; text-shadow: 0 var(--px) 0 #0b0718, 0 0 calc(var(--px) * 7) #0b0718; }
+@keyframes roll { to { transform: translateY(calc(-100% - 58vh)); } }
+@media (prefers-reduced-motion: reduce) { .bob, .blink, .blink-slow, .ult-on { animation: none; } }
